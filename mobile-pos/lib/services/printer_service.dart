@@ -45,9 +45,15 @@ class PrinterService extends ChangeNotifier {
       Permission.bluetoothScan,
       Permission.locationWhenInUse,
     ].request();
-    final connectOk = statuses[Permission.bluetoothConnect]?.isGranted ?? true;
-    final scanOk = statuses[Permission.bluetoothScan]?.isGranted ?? true;
-    return connectOk && scanOk;
+    final connectStatus = statuses[Permission.bluetoothConnect];
+    final scanStatus = statuses[Permission.bluetoothScan];
+    final connectOk = connectStatus == null || connectStatus.isGranted || connectStatus.isLimited;
+    final scanOk = scanStatus == null || scanStatus.isGranted || scanStatus.isLimited;
+    if (!connectOk || !scanOk) {
+      lastError = 'Bluetooth permission denied. Allow "Nearby devices" in App Settings.';
+      return false;
+    }
+    return true;
   }
 
   Future<void> checkConnection() async {
@@ -64,7 +70,11 @@ class PrinterService extends ChangeNotifier {
     lastError = null;
     notifyListeners();
     try {
-      await requestPermissions();
+      final permOk = await requestPermissions();
+      if (!permOk) {
+        pairedDevices = [];
+        return;
+      }
       final btOn = await PrintBluetoothThermal.bluetoothEnabled;
       if (!btOn) {
         lastError = 'Bluetooth is turned OFF. Please enable Bluetooth in Android settings.';
@@ -155,6 +165,25 @@ class PrinterService extends ChangeNotifier {
     return false;
   }
 
+  Future<bool> _sendBytes(List<int> bytes) async {
+    try {
+      final ok = await PrintBluetoothThermal.writeBytes(bytes);
+      if (!ok) {
+        isConnected = false;
+        lastError = 'Printer did not accept data. Check paper & Bluetooth power.';
+        notifyListeners();
+      } else {
+        lastError = null;
+      }
+      return ok;
+    } catch (e) {
+      isConnected = false;
+      lastError = 'Print error: $e';
+      notifyListeners();
+      return false;
+    }
+  }
+
   Future<bool> printTestSlip(ShopModel? shop) async {
     if (!await _ensureConnected()) return false;
     final profile = await CapabilityProfile.load();
@@ -189,7 +218,7 @@ class PrinterService extends ChangeNotifier {
     bytes.addAll(gen.feed(3));
     bytes.addAll(gen.cut());
 
-    return PrintBluetoothThermal.writeBytes(bytes);
+    return _sendBytes(bytes);
   }
 
   /// Customer Receipt ESC/POS Slip
@@ -337,7 +366,7 @@ class PrinterService extends ChangeNotifier {
     bytes.addAll(gen.feed(3));
     bytes.addAll(gen.cut());
 
-    return PrintBluetoothThermal.writeBytes(bytes);
+    return _sendBytes(bytes);
   }
 
   /// Kitchen Order Ticket (KOT) ESC/POS Slip — Bold, No Prices, Chef Friendly
@@ -399,7 +428,7 @@ class PrinterService extends ChangeNotifier {
     bytes.addAll(gen.feed(3));
     bytes.addAll(gen.cut());
 
-    return PrintBluetoothThermal.writeBytes(bytes);
+    return _sendBytes(bytes);
   }
 
   /// Cash Drawer & Profit Day Closing Z-Report ESC/POS Slip
@@ -475,6 +504,6 @@ class PrinterService extends ChangeNotifier {
     bytes.addAll(gen.feed(3));
     bytes.addAll(gen.cut());
 
-    return PrintBluetoothThermal.writeBytes(bytes);
+    return _sendBytes(bytes);
   }
 }

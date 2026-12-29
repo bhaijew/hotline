@@ -14,7 +14,9 @@ class _PrinterScreenState extends State<PrinterScreen> {
   @override
   void initState() {
     super.initState();
-    widget.store.printer.scanPairedDevices();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.store.printer.scanPairedDevices();
+    });
   }
 
   @override
@@ -68,7 +70,7 @@ class _PrinterScreenState extends State<PrinterScreen> {
                     Expanded(
                       child: FilledButton.icon(
                         style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0F172A)),
-                        onPressed: p.isConnected
+                        onPressed: p.isConnected || (p.connectedMac != null && p.connectedMac!.isNotEmpty)
                             ? () async {
                                 final ok = await p.printTestSlip(widget.store.shop);
                                 if (!context.mounted) return;
