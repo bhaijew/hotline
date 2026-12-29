@@ -73,7 +73,7 @@ function toWhatsappPhone(raw: string): string {
 
 function CategoryIcon({ name, active }: { name: string; active: boolean }) {
   const lower = name.toLowerCase();
-  const cls = `h-5 w-5 ${active ? "text-[#E31837]" : "text-slate-400"}`;
+  const cls = `h-4 w-4 ${active ? "text-[#FACC15]" : "text-zinc-500"}`;
   if (lower.includes("fries") || lower.includes("chip")) {
     return (
       <svg
@@ -353,10 +353,12 @@ export default function PublicMenuWebsitePage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white">
+      <div className="flex min-h-screen items-center justify-center bg-[#09090B]">
         <div className="text-center">
-          <Pizza className="mx-auto mb-3 h-12 w-12 animate-pulse text-[#DC2626]" />
-          <p className="text-sm font-bold uppercase tracking-wide text-slate-600">
+          <div className="mx-auto mb-3 flex h-14 w-14 animate-pulse items-center justify-center rounded-2xl bg-[#FACC15] text-[#09090B]">
+            <Pizza className="h-8 w-8" />
+          </div>
+          <p className="text-sm font-black uppercase tracking-widest text-[#FACC15]">
             Loading Menu...
           </p>
         </div>
@@ -366,11 +368,13 @@ export default function PublicMenuWebsitePage() {
 
   if (!shop) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6 text-center">
-        <div className="max-w-md rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-          <Pizza className="mx-auto mb-3 h-10 w-10 text-[#006491]" />
-          <h1 className="text-lg font-black uppercase text-slate-900">Menu Not Ready</h1>
-          <p className="mt-1 text-sm text-slate-500">
+      <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] p-6 text-center">
+        <div className="max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#09090B] text-[#FACC15]">
+            <Pizza className="h-6 w-6" />
+          </div>
+          <h1 className="text-lg font-black uppercase text-[#09090B]">Menu Not Ready</h1>
+          <p className="mt-1 text-sm text-zinc-500">
             Run Supabase setup and add products in Admin first.
           </p>
         </div>
@@ -379,9 +383,9 @@ export default function PublicMenuWebsitePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
-      {/* 1. Domino's-Style Mobile-Responsive Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-xs">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#09090B]">
+      {/* 1. Modern Black, Yellow & White Top Navbar */}
+      <header className="sticky top-0 z-30 border-b-2 border-[#FACC15] bg-[#09090B] text-white shadow-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3">
           {/* Left Nav Links */}
           <div className="flex items-center gap-2.5 sm:gap-4">
@@ -391,31 +395,31 @@ export default function PublicMenuWebsitePage() {
                 setActiveCat("all");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="text-[11px] font-black tracking-wider text-slate-900 hover:text-[#006491] sm:text-xs"
+              className="text-[11px] font-black tracking-wider text-white transition hover:text-[#FACC15] sm:text-xs"
             >
               MENU
             </button>
             <button
               type="button"
               onClick={() => setStoreInfoOpen((v) => !v)}
-              className="inline-flex items-center gap-1 text-[11px] font-black tracking-wider text-slate-700 hover:text-[#006491] sm:text-xs"
+              className="inline-flex items-center gap-1 text-[11px] font-black tracking-wider text-zinc-300 transition hover:text-[#FACC15] sm:text-xs"
             >
-              <MapPin className="h-3.5 w-3.5 text-[#E31837] sm:hidden" />
+              <MapPin className="h-3.5 w-3.5 text-[#FACC15] sm:hidden" />
               <span className="hidden sm:inline">STORE INFO</span>
               <span className="sm:hidden">INFO</span>
             </button>
           </div>
 
           {/* Center Shop Brand */}
-          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DC2626] text-white sm:h-10 sm:w-10">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FACC15] text-[#09090B] shadow-xs sm:h-10 sm:w-10">
               <Pizza className="h-5 w-5" />
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="hidden max-w-[140px] truncate text-sm font-black uppercase tracking-tight text-zinc-900 sm:inline sm:max-w-none sm:text-base">
+              <span className="hidden max-w-[160px] truncate text-sm font-black uppercase tracking-tight text-white sm:inline sm:max-w-none sm:text-base">
                 {shop.name}
               </span>
-              <span className="hidden text-[10px] font-bold tracking-wide text-[#DC2626] sm:inline">
+              <span className="hidden text-[10px] font-bold tracking-wide text-[#FACC15] sm:inline">
                 Good Food .. Good Mood
               </span>
             </div>
@@ -427,7 +431,7 @@ export default function PublicMenuWebsitePage() {
               type="button"
               aria-label="Search menu"
               onClick={() => setSearchOpen((v) => !v)}
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 sm:h-9 sm:w-9"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-white transition hover:bg-white/10 hover:text-[#FACC15] sm:h-9 sm:w-9"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -437,7 +441,7 @@ export default function PublicMenuWebsitePage() {
                 setConfirmedOrder(null);
                 setCartOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEF08A] px-2.5 py-1.5 text-[11px] font-extrabold text-zinc-900 transition hover:bg-[#FDE047] sm:gap-2 sm:px-3 sm:py-2 sm:text-xs"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-3 py-1.5 text-[11px] font-black text-[#09090B] shadow-xs transition hover:bg-[#EAB308] sm:gap-2 sm:px-3.5 sm:py-2 sm:text-xs"
             >
               <ShoppingCart className="h-4 w-4" />
               <span>
@@ -449,22 +453,22 @@ export default function PublicMenuWebsitePage() {
 
         {/* Expandable Search Bar */}
         {searchOpen && (
-          <div className="border-t border-slate-100 bg-white px-4 py-2.5">
-            <div className="mx-auto flex max-w-2xl items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2">
-              <Search className="h-4 w-4 text-slate-400" />
+          <div className="border-t border-zinc-800 bg-[#111113] px-4 py-2.5">
+            <div className="mx-auto flex max-w-2xl items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2">
+              <Search className="h-4 w-4 text-[#FACC15]" />
               <input
                 type="text"
                 autoFocus
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search pizzas, deals, drinks..."
-                className="w-full bg-transparent text-sm outline-none"
+                placeholder="Search pizzas, deals, burgers, shawarma..."
+                className="w-full bg-transparent text-sm text-white placeholder:text-zinc-400 outline-none"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch("")}
-                  className="text-xs font-bold text-slate-500"
+                  className="text-xs font-bold text-[#FACC15]"
                 >
                   Clear
                 </button>
@@ -475,18 +479,18 @@ export default function PublicMenuWebsitePage() {
 
         {/* Store Info Dropdown */}
         {storeInfoOpen && (
-          <div className="border-t border-slate-100 bg-[#F0F8FC] px-4 py-3 text-xs text-slate-700">
+          <div className="border-t border-zinc-800 bg-[#FEF9C3] px-4 py-3 text-xs text-[#09090B]">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-4">
                 {shop.address && (
-                  <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <MapPin className="h-3.5 w-3.5 text-[#E31837]" /> {shop.address}
+                  <span className="inline-flex items-center gap-1.5 font-bold">
+                    <MapPin className="h-3.5 w-3.5 text-[#09090B]" /> {shop.address}
                   </span>
                 )}
                 {shop.phone && (
                   <a
                     href={`tel:${shop.phone}`}
-                    className="inline-flex items-center gap-1.5 font-bold text-[#006491]"
+                    className="inline-flex items-center gap-1.5 font-black text-[#09090B] underline decoration-[#09090B]/40"
                   >
                     <Phone className="h-3.5 w-3.5" /> {shop.phone}
                   </a>
@@ -495,7 +499,7 @@ export default function PublicMenuWebsitePage() {
               <button
                 type="button"
                 onClick={() => setStoreInfoOpen(false)}
-                className="font-bold text-slate-500 hover:text-slate-800"
+                className="font-black text-[#09090B] hover:opacity-70"
               >
                 Close
               </button>
@@ -504,34 +508,52 @@ export default function PublicMenuWebsitePage() {
         )}
       </header>
 
-      {/* 2. Pizzaa Hotline Hero Banner */}
-      <section className="w-full bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#EA580C] px-4 py-8 text-center text-white sm:py-12">
-        <div className="mx-auto max-w-4xl">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FEF08A]">
+      {/* 2. Sleek Black & Yellow Hero Banner */}
+      <section className="relative overflow-hidden bg-[#09090B] px-4 py-8 text-center text-white sm:py-12">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,204,21,0.16),transparent_65%)]" />
+        <div className="relative mx-auto max-w-4xl">
+          <span className="inline-block rounded-full border border-[#FACC15]/40 bg-[#FACC15]/10 px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#FACC15]">
             Freshly Baked &amp; Hot
-          </p>
-          <h1 className="mt-1 text-2xl font-black uppercase tracking-tight sm:text-4xl">
+          </span>
+          <h1 className="mt-2.5 text-3xl font-black uppercase tracking-tight text-white sm:text-5xl">
             {shop.name}
           </h1>
-          <p className="mt-1.5 text-sm font-bold text-white/90 sm:text-base">
+          <p className="mt-1.5 text-sm font-bold tracking-wide text-[#FACC15] sm:text-base">
             Good Food .. Good Mood
           </p>
+          {(shop.address || shop.phone) && (
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-zinc-300">
+              {shop.address && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1">
+                  <MapPin className="h-3 w-3 text-[#FACC15]" /> {shop.address}
+                </span>
+              )}
+              {shop.phone && (
+                <a
+                  href={`tel:${shop.phone}`}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#FACC15] px-3 py-1 font-black text-[#09090B] transition hover:bg-[#EAB308]"
+                >
+                  <Phone className="h-3 w-3" /> {shop.phone}
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* 3. Domino's-Style Horizontal Category Bar */}
-      <div className="sticky top-[53px] z-20 border-b border-slate-200 bg-white shadow-xs sm:top-[61px]">
-        <div className="no-scrollbar mx-auto flex max-w-6xl items-center gap-6 overflow-x-auto px-4 py-3">
+      {/* 3. Modern White & Black Pill Category Bar */}
+      <div className="sticky top-[54px] z-20 border-b border-zinc-200 bg-white/95 backdrop-blur-xs sm:top-[62px]">
+        <div className="no-scrollbar mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-3">
           <button
             type="button"
             onClick={() => setActiveCat("all")}
-            className={`inline-flex shrink-0 items-center gap-2 border-b-2 pb-1 text-xs font-black uppercase tracking-wider transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-black uppercase tracking-wider transition ${
               activeCat === "all"
-                ? "border-[#E31837] text-[#E31837]"
-                : "border-transparent text-slate-500 hover:text-slate-900"
+                ? "bg-[#09090B] text-[#FACC15] shadow-xs"
+                : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#09090B] hover:text-[#09090B]"
             }`}
           >
-            <LayoutGrid className={`h-5 w-5 ${activeCat === "all" ? "text-[#E31837]" : "text-slate-400"}`} />
+            <LayoutGrid className={`h-4 w-4 ${activeCat === "all" ? "text-[#FACC15]" : "text-zinc-500"}`} />
             ALL MENU
           </button>
           {categories.map((c) => {
@@ -541,10 +563,10 @@ export default function PublicMenuWebsitePage() {
                 key={c.id}
                 type="button"
                 onClick={() => setActiveCat(c.id)}
-                className={`inline-flex shrink-0 items-center gap-2 border-b-2 pb-1 text-xs font-black uppercase tracking-wider transition ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-black uppercase tracking-wider transition ${
                   active
-                    ? "border-[#E31837] text-[#E31837]"
-                    : "border-transparent text-slate-500 hover:text-slate-900"
+                    ? "bg-[#09090B] text-[#FACC15] shadow-xs"
+                    : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#09090B] hover:text-[#09090B]"
                 }`}
               >
                 <CategoryIcon name={c.name} active={active} />
@@ -555,18 +577,21 @@ export default function PublicMenuWebsitePage() {
         </div>
       </div>
 
-      {/* 4. Domino's-Style Product Cards Grid */}
+      {/* 4. White, Black & Yellow Product Cards Grid */}
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-6 pb-8">
         {groupedSections.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
-            <p className="text-sm font-bold text-slate-600">No menu items found.</p>
+          <div className="rounded-2xl border border-zinc-200 bg-white p-12 text-center">
+            <p className="text-sm font-bold text-zinc-600">No menu items found.</p>
           </div>
         ) : (
           groupedSections.map(({ cat, items }) => (
             <section key={cat.id}>
-              <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-slate-900 sm:text-base">
-                {cat.name}
-              </h2>
+              <div className="mb-3.5 flex items-center gap-2.5">
+                <span className="h-5 w-1.5 rounded-full bg-[#FACC15]" />
+                <h2 className="text-base font-black uppercase tracking-wider text-[#09090B] sm:text-lg">
+                  {cat.name}
+                </h2>
+              </div>
               <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {items.map((p) => {
                   const minPrice =
@@ -578,42 +603,38 @@ export default function PublicMenuWebsitePage() {
                       key={p.id}
                       type="button"
                       onClick={() => openProductModal(p)}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#006491]/40 hover:shadow-md"
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#09090B] hover:shadow-md"
                     >
-                      <div className="aspect-square w-full overflow-hidden bg-slate-50">
+                      <div className="aspect-square w-full overflow-hidden bg-zinc-100">
                         {p.image_url ? (
                           <img
                             src={p.image_url}
                             alt={p.name}
                             loading="lazy"
                             decoding="async"
-                            className="h-full w-full object-cover transition group-hover:scale-105"
+                            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                           />
                         ) : (
-                          <img
-                            src="/logo.png"
-                            alt={p.name}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-cover opacity-85"
-                          />
+                          <div className="flex h-full w-full items-center justify-center bg-[#09090B] text-[#FACC15]">
+                            <Pizza className="h-12 w-12 opacity-90" />
+                          </div>
                         )}
                       </div>
-                      <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-3.5">
+                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-3.5">
                         <div>
-                          <h3 className="line-clamp-2 text-xs font-black uppercase tracking-tight text-slate-900 sm:text-sm">
+                          <h3 className="line-clamp-2 text-xs font-black uppercase tracking-tight text-[#09090B] sm:text-sm">
                             {p.name}
                           </h3>
-                          <p className="mt-1 hidden line-clamp-2 text-xs text-slate-500 sm:block">
+                          <p className="mt-1 hidden line-clamp-2 text-xs text-zinc-500 sm:block">
                             {p.description || "Freshly prepared to order."}
                           </p>
                         </div>
-                        <div className="mt-2 flex items-center justify-between gap-1">
-                          <span className="text-xs font-black text-[#DC2626] sm:text-sm">
+                        <div className="mt-2.5 flex items-center justify-between gap-1">
+                          <span className="rounded-lg bg-[#FACC15] px-2 py-0.5 text-xs font-black text-[#09090B] sm:text-sm">
                             {currency} {minPrice.toLocaleString()}
                           </span>
                           {Array.isArray(p.variants) && p.variants.length > 0 && (
-                            <span className="rounded-md bg-[#FEF08A] px-1.5 py-0.5 text-[10px] font-extrabold text-zinc-900">
+                            <span className="rounded-md bg-[#09090B] px-1.5 py-0.5 text-[10px] font-bold text-[#FACC15]">
                               {p.variants.length} Sizes
                             </span>
                           )}
@@ -628,54 +649,60 @@ export default function PublicMenuWebsitePage() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200/80 bg-white/70 py-5 pb-24 text-center">
-        <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+      <footer className="border-t-2 border-[#FACC15] bg-[#09090B] py-6 pb-24 text-center text-white">
+        <p className="text-xs font-black uppercase tracking-widest text-[#FACC15]">
           Pizzaa Hotline — Good Food .. Good Mood
         </p>
       </footer>
 
-      {/* 5. Domino's-Style Mobile-Responsive Product Detail & Size Modal */}
+      {/* 5. Black, Yellow & White Product Detail & Size Modal */}
       {modalProduct && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 p-0 sm:items-center sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-[2px] sm:items-center sm:p-6">
           <div className="relative grid max-h-[92dvh] w-full max-w-3xl overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl md:grid-cols-12">
             <button
               type="button"
               aria-label="Close"
               onClick={() => setModalProduct(null)}
-              className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#E31837] text-white shadow-sm hover:bg-red-700"
+              className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#09090B] text-[#FACC15] shadow-sm hover:bg-zinc-800"
             >
               <X className="h-4 w-4" />
             </button>
 
             {/* Left Product Visual */}
-            <div className="flex items-center justify-center bg-slate-50 p-4 sm:p-6 md:col-span-5">
-              <img
-                src={modalProduct.image_url || "/logo.png"}
-                alt={modalProduct.name}
-                className="aspect-square w-48 rounded-xl object-cover shadow-md sm:w-56 md:w-full md:max-w-[260px]"
-              />
+            <div className="flex items-center justify-center bg-zinc-100 p-4 sm:p-6 md:col-span-5">
+              {modalProduct.image_url ? (
+                <img
+                  src={modalProduct.image_url}
+                  alt={modalProduct.name}
+                  className="aspect-square w-48 rounded-xl object-cover shadow-md sm:w-56 md:w-full md:max-w-[260px]"
+                />
+              ) : (
+                <div className="flex aspect-square w-48 items-center justify-center rounded-xl bg-[#09090B] text-[#FACC15] shadow-md sm:w-56 md:w-full md:max-w-[260px]">
+                  <Pizza className="h-16 w-16" />
+                </div>
+              )}
             </div>
 
             {/* Right Configuration Panel */}
             <div className="flex flex-col justify-between overflow-y-auto p-5 md:col-span-7 md:p-6">
               <div>
-                <h2 className="pr-8 text-lg font-black uppercase text-slate-900 sm:text-xl">
+                <h2 className="pr-8 text-lg font-black uppercase text-[#09090B] sm:text-xl">
                   {modalProduct.name}
                 </h2>
-                <p className="mt-1 text-base font-black text-[#DC2626]">
+                <p className="mt-1 inline-block rounded-lg bg-[#FACC15] px-2.5 py-0.5 text-sm font-black text-[#09090B]">
                   {currency} {getModalUnitPrice().toLocaleString()}
                 </p>
                 {modalProduct.description && (
-                  <p className="mt-2 text-xs text-slate-500">{modalProduct.description}</p>
+                  <p className="mt-2 text-xs text-zinc-600">{modalProduct.description}</p>
                 )}
 
                 {Array.isArray(modalProduct.variants) && modalProduct.variants.length > 0 && (
                   <div className="mt-5">
                     <div className="mb-2.5 flex items-center justify-between">
-                      <span className="text-xs font-black uppercase tracking-wide text-slate-800">
-                        <span className="text-[#E31837]">STEP 1 :</span> CHOOSE SIZE
+                      <span className="text-xs font-black uppercase tracking-wide text-[#09090B]">
+                        CHOOSE SIZE / OPTION
                       </span>
-                      <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-[10px] font-bold text-[#E31837]">
+                      <span className="rounded-full bg-[#FEF9C3] px-2.5 py-0.5 text-[10px] font-black text-[#09090B]">
                         Required
                       </span>
                     </div>
@@ -689,14 +716,14 @@ export default function PublicMenuWebsitePage() {
                             onClick={() => setModalVariant(v.name)}
                             className={`rounded-xl border p-3 text-center transition ${
                               active
-                                ? "border-[#DC2626] bg-[#FEF9C3] ring-1 ring-[#DC2626]"
-                                : "border-slate-200 bg-white hover:border-slate-300"
+                                ? "border-[#09090B] bg-[#FEF9C3] ring-2 ring-[#09090B]"
+                                : "border-zinc-200 bg-white hover:border-zinc-400"
                             }`}
                           >
-                            <div className="text-xs font-black uppercase text-slate-900">
+                            <div className="text-xs font-black uppercase text-[#09090B]">
                               {v.name}
                             </div>
-                            <div className="mt-1 text-xs font-bold text-[#DC2626]">
+                            <div className="mt-1 text-xs font-extrabold text-zinc-700">
                               {currency} {Number(v.price).toLocaleString()}
                             </div>
                           </button>
@@ -707,7 +734,7 @@ export default function PublicMenuWebsitePage() {
                 )}
 
                 <div className="mt-4">
-                  <label className="mb-1 block text-[11px] font-bold uppercase text-slate-500">
+                  <label className="mb-1 block text-[11px] font-bold uppercase text-zinc-500">
                     Kitchen Note (Optional)
                   </label>
                   <input
@@ -715,13 +742,13 @@ export default function PublicMenuWebsitePage() {
                     value={modalNote}
                     onChange={(e) => setModalNote(e.target.value)}
                     placeholder="e.g. Extra spicy, no onion..."
-                    className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs outline-none focus:border-[#006491]"
+                    className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-xs outline-none focus:border-[#09090B]"
                   />
                 </div>
               </div>
 
-              {/* Pizzaa Hotline Dark + Yellow Bottom Action Bar */}
-              <div className="mt-6 flex items-center justify-between rounded-xl bg-[#18181B] px-4 py-3 text-white shadow-md">
+              {/* Pizzaa Hotline Black + Yellow Bottom Action Bar */}
+              <div className="mt-6 flex items-center justify-between rounded-xl bg-[#09090B] px-4 py-3 text-white shadow-md">
                 <button
                   type="button"
                   onClick={() => setModalQty((q) => Math.max(1, q - 1))}
@@ -758,9 +785,9 @@ export default function PublicMenuWebsitePage() {
               setConfirmedOrder(null);
               setCartOpen(true);
             }}
-            className="flex w-full items-center justify-between rounded-2xl bg-[#18181B] px-5 py-3.5 text-white shadow-xl transition hover:bg-zinc-800"
+            className="flex w-full items-center justify-between rounded-2xl border-2 border-[#FACC15] bg-[#09090B] px-5 py-3.5 text-white shadow-xl transition hover:bg-zinc-900"
           >
-            <span className="inline-flex items-center gap-2 text-sm font-extrabold text-[#FACC15]">
+            <span className="inline-flex items-center gap-2 text-sm font-black text-[#FACC15]">
               <ShoppingCart className="h-4 w-4" />
               {cartCount} {cartCount === 1 ? "Item" : "Items"}
             </span>
@@ -773,16 +800,16 @@ export default function PublicMenuWebsitePage() {
 
       {/* 6. Cart & Checkout Drawer */}
       {cartOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50">
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/60">
           <div className="flex h-[100dvh] w-full max-w-md flex-col bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <h2 className="text-base font-black uppercase text-slate-900">
+            <div className="flex items-center justify-between border-b-2 border-[#FACC15] bg-[#09090B] px-5 py-4 text-white">
+              <h2 className="text-base font-black uppercase text-[#FACC15]">
                 {confirmedOrder ? "Order Confirmed" : "Your Order"}
               </h2>
               <button
                 type="button"
                 onClick={() => setCartOpen(false)}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+                className="rounded-lg p-1.5 text-zinc-300 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -792,10 +819,10 @@ export default function PublicMenuWebsitePage() {
               {confirmedOrder ? (
                 <div className="py-8 text-center">
                   <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" />
-                  <h3 className="mt-3 text-xl font-black text-slate-900">
+                  <h3 className="mt-3 text-xl font-black text-[#09090B]">
                     Order #{confirmedOrder.order_number} Placed!
                   </h3>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-zinc-500">
                     Total: {currency} {Number(confirmedOrder.total).toLocaleString()}
                   </p>
                   <button
@@ -804,13 +831,13 @@ export default function PublicMenuWebsitePage() {
                       setConfirmedOrder(null);
                       setCartOpen(false);
                     }}
-                    className="mt-6 w-full rounded-xl bg-[#006491] py-3 text-sm font-bold text-white"
+                    className="mt-6 w-full rounded-xl bg-[#09090B] py-3 text-sm font-black text-[#FACC15]"
                   >
                     Back to Menu
                   </button>
                 </div>
               ) : cart.length === 0 ? (
-                <p className="py-12 text-center text-sm text-slate-500">
+                <p className="py-12 text-center text-sm text-zinc-500">
                   Your cart is empty. Tap any item to add!
                 </p>
               ) : (
@@ -819,17 +846,17 @@ export default function PublicMenuWebsitePage() {
                     {cart.map((c) => (
                       <div
                         key={c.key}
-                        className="flex items-center justify-between rounded-xl border border-slate-200 p-3"
+                        className="flex items-center justify-between rounded-xl border border-zinc-200 p-3"
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-black uppercase text-slate-900">
+                          <p className="truncate text-xs font-black uppercase text-[#09090B]">
                             {c.name}
                             {c.variantName ? ` (${c.variantName})` : ""}
                           </p>
                           {c.itemNote && (
-                            <p className="text-[11px] text-slate-500">Note: {c.itemNote}</p>
+                            <p className="text-[11px] text-zinc-500">Note: {c.itemNote}</p>
                           )}
-                          <p className="text-xs font-bold text-[#006491]">
+                          <p className="text-xs font-black text-[#09090B]">
                             {currency} {(c.unitPrice * c.qty).toLocaleString()}
                           </p>
                         </div>
@@ -837,7 +864,7 @@ export default function PublicMenuWebsitePage() {
                           <button
                             type="button"
                             onClick={() => changeQty(c.key, -1)}
-                            className="rounded-lg border border-slate-200 p-1"
+                            className="rounded-lg border border-zinc-200 p-1 hover:bg-zinc-100"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -845,7 +872,7 @@ export default function PublicMenuWebsitePage() {
                           <button
                             type="button"
                             onClick={() => changeQty(c.key, 1)}
-                            className="rounded-lg border border-slate-200 p-1"
+                            className="rounded-lg border border-zinc-200 p-1 hover:bg-zinc-100"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -865,10 +892,10 @@ export default function PublicMenuWebsitePage() {
                         key={k}
                         type="button"
                         onClick={() => setOrderType(k)}
-                        className={`flex flex-col items-center gap-1 rounded-xl border py-2.5 text-xs font-bold ${
+                        className={`flex flex-col items-center gap-1 rounded-xl border py-2.5 text-xs font-black transition ${
                           orderType === k
-                            ? "border-[#006491] bg-[#E6F4FA] text-[#006491]"
-                            : "border-slate-200 text-slate-600"
+                            ? "border-[#09090B] bg-[#FACC15] text-[#09090B]"
+                            : "border-zinc-200 text-zinc-600 hover:border-zinc-400"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -883,7 +910,7 @@ export default function PublicMenuWebsitePage() {
                     value={custName}
                     onChange={(e) => setCustName(e.target.value)}
                     placeholder="Your Name *"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#006491]"
+                    className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#09090B]"
                   />
                   <input
                     type="tel"
@@ -891,7 +918,7 @@ export default function PublicMenuWebsitePage() {
                     value={custPhone}
                     onChange={(e) => setCustPhone(e.target.value)}
                     placeholder="WhatsApp / Phone Number *"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#006491]"
+                    className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#09090B]"
                   />
                   {orderType === "delivery" && (
                     <input
@@ -900,7 +927,7 @@ export default function PublicMenuWebsitePage() {
                       value={custAddr}
                       onChange={(e) => setCustAddr(e.target.value)}
                       placeholder="Delivery Address *"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#006491]"
+                      className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#09090B]"
                     />
                   )}
                   {orderType === "dine_in" && (
@@ -909,7 +936,7 @@ export default function PublicMenuWebsitePage() {
                       value={tableNo}
                       onChange={(e) => setTableNo(e.target.value)}
                       placeholder="Table Number"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#006491]"
+                      className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#09090B]"
                     />
                   )}
                   <input
@@ -917,7 +944,7 @@ export default function PublicMenuWebsitePage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Order Note (Optional)"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#006491]"
+                    className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#09090B]"
                   />
 
                   {orderErr && (
@@ -926,22 +953,22 @@ export default function PublicMenuWebsitePage() {
                     </p>
                   )}
 
-                  <div className="rounded-xl bg-slate-50 p-3 text-xs">
-                    <div className="flex justify-between text-slate-600">
+                  <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-xs">
+                    <div className="flex justify-between text-zinc-600">
                       <span>Subtotal</span>
                       <span>
                         {currency} {cartSubtotal.toLocaleString()}
                       </span>
                     </div>
                     {taxAmt > 0 && (
-                      <div className="mt-1 flex justify-between text-slate-600">
+                      <div className="mt-1 flex justify-between text-zinc-600">
                         <span>Tax ({shop.tax_percent}%)</span>
                         <span>
                           {currency} {taxAmt.toLocaleString()}
                         </span>
                       </div>
                     )}
-                    <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 text-sm font-black text-slate-900">
+                    <div className="mt-2 flex justify-between border-t border-zinc-200 pt-2 text-sm font-black text-[#09090B]">
                       <span>Total</span>
                       <span>
                         {currency} {cartTotal.toLocaleString()}
@@ -953,12 +980,12 @@ export default function PublicMenuWebsitePage() {
             </div>
 
             {!confirmedOrder && cart.length > 0 && (
-              <div className="space-y-2 border-t border-slate-200 p-4">
+              <div className="space-y-2 border-t border-zinc-200 p-4">
                 <button
                   type="submit"
                   form="checkout-form"
                   disabled={placing}
-                  className="w-full rounded-xl bg-[#DC2626] py-3 text-sm font-black uppercase text-white hover:bg-red-700 disabled:opacity-50"
+                  className="w-full rounded-xl bg-[#FACC15] py-3 text-sm font-black uppercase text-[#09090B] shadow-xs transition hover:bg-[#EAB308] disabled:opacity-50"
                 >
                   {placing ? "Placing Order..." : `Place Order · ${currency} ${cartTotal.toLocaleString()}`}
                 </button>
@@ -966,7 +993,7 @@ export default function PublicMenuWebsitePage() {
                   <button
                     type="button"
                     onClick={sendOnWhatsapp}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600 py-2.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#09090B] py-2.5 text-xs font-bold text-[#FACC15] hover:bg-zinc-800"
                   >
                     <MessageCircle className="h-4 w-4" /> Send on WhatsApp
                   </button>
