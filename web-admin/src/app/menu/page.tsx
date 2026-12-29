@@ -508,63 +508,47 @@ export default function PublicMenuWebsitePage() {
         )}
       </header>
 
-      {/* 2. Premium Black & Yellow Pizzaa Hotline Hero Banner */}
-      <section className="relative overflow-hidden border-b border-zinc-800 bg-[#09090B] text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(250,204,21,0.18),transparent_55%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(250,204,21,0.10),transparent_50%)]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 py-7 sm:py-10 md:grid-cols-12">
-          <div className="text-center md:col-span-8 md:text-left">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 md:justify-start">
-              <span className="rounded-full bg-[#FACC15] px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#09090B]">
-                Dine-In · Takeaway · Delivery
-              </span>
-              <span className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-300">
-                11:00 AM – 11:00 PM
-              </span>
-            </div>
-
-            <h1 className="mt-3 text-3xl font-black uppercase tracking-tight text-white sm:text-5xl">
-              {shop.name}
-            </h1>
-            <p className="mt-1.5 text-sm font-bold tracking-wide text-[#FACC15] sm:text-lg">
-              Good Food .. Good Mood
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-xs md:justify-start">
-              {shop.address && (
-                <span className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900/90 px-3 py-1.5 font-semibold text-zinc-200">
-                  <MapPin className="h-3.5 w-3.5 text-[#FACC15]" /> {shop.address}
-                </span>
-              )}
-              {shop.phone && (
-                <a
-                  href={`tel:${shop.phone}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-3.5 py-1.5 font-black text-[#09090B] shadow-sm transition hover:bg-[#EAB308]"
-                >
-                  <Phone className="h-3.5 w-3.5" /> {shop.phone}
-                </a>
-              )}
-            </div>
+      {/* 2. Premium Black & Yellow Pizzaa Hotline Hero Banner with Full Background Image */}
+      <section className="relative overflow-hidden border-b-2 border-[#FACC15] bg-[#09090B] text-white">
+        <img
+          src="/hero-pizzaa-hotline.webp"
+          alt="Pizzaa Hotline — Good Food .. Good Mood"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-[#09090B]/95" />
+        <div className="relative mx-auto max-w-4xl px-4 py-12 text-center sm:py-16">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2">
+            <span className="rounded-full bg-[#FACC15] px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#09090B] shadow-sm">
+              Dine-In · Takeaway · Delivery
+            </span>
+            <span className="rounded-full border border-white/25 bg-black/60 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-100 backdrop-blur-xs">
+              11:00 AM – 11:00 PM
+            </span>
           </div>
 
-          <div className="flex justify-center md:col-span-4 md:justify-end">
-            <div className="relative w-full max-w-[280px] overflow-hidden rounded-3xl border-2 border-[#FACC15]/80 bg-zinc-900 p-2 shadow-2xl sm:max-w-[300px]">
-              <img
-                src="/hero-pizzaa-hotline.webp"
-                alt="Pizzaa Hotline — Good Food .. Good Mood"
-                fetchPriority="high"
-                decoding="async"
-                className="aspect-square w-full rounded-2xl object-cover"
-              />
-              <div className="mt-2 flex items-center justify-between px-1.5 pb-1">
-                <span className="text-[11px] font-black uppercase tracking-wider text-white">
-                  Hot &amp; Fresh
-                </span>
-                <span className="rounded-md bg-[#FACC15] px-2 py-0.5 text-[10px] font-black text-[#09090B]">
-                  Order Now
-                </span>
-              </div>
-            </div>
+          <h1 className="mt-4 text-3xl font-black uppercase tracking-tight text-white drop-shadow-md sm:text-5xl">
+            {shop.name}
+          </h1>
+          <p className="mt-1.5 text-sm font-extrabold tracking-wide text-[#FACC15] drop-shadow-sm sm:text-lg">
+            Good Food .. Good Mood
+          </p>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+            {shop.address && (
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-black/65 px-3.5 py-2 font-semibold text-zinc-100 backdrop-blur-xs">
+                <MapPin className="h-3.5 w-3.5 text-[#FACC15]" /> {shop.address}
+              </span>
+            )}
+            {shop.phone && (
+              <a
+                href={`tel:${shop.phone}`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-4 py-2 font-black text-[#09090B] shadow-md transition hover:bg-[#EAB308]"
+              >
+                <Phone className="h-3.5 w-3.5" /> {shop.phone}
+              </a>
+            )}
           </div>
         </div>
       </section>
