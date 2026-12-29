@@ -547,11 +547,13 @@ export default function PublicMenuWebsitePage() {
             </div>
           </div>
 
-          <div className="hidden md:col-span-4 md:flex md:justify-end">
-            <div className="relative w-56 overflow-hidden rounded-3xl border-2 border-[#FACC15]/70 bg-zinc-900 p-2 shadow-2xl">
+          <div className="flex justify-center md:col-span-4 md:justify-end">
+            <div className="relative w-full max-w-[280px] overflow-hidden rounded-3xl border-2 border-[#FACC15]/80 bg-zinc-900 p-2 shadow-2xl sm:max-w-[300px]">
               <img
-                src="/menu-presets/tikka-pizza.webp"
-                alt="Pizzaa Hotline Fresh Pizza"
+                src="/hero-pizzaa-hotline.webp"
+                alt="Pizzaa Hotline — Good Food .. Good Mood"
+                fetchPriority="high"
+                decoding="async"
                 className="aspect-square w-full rounded-2xl object-cover"
               />
               <div className="mt-2 flex items-center justify-between px-1.5 pb-1">
