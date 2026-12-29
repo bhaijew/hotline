@@ -508,56 +508,90 @@ export default function PublicMenuWebsitePage() {
         )}
       </header>
 
-      {/* 2. Sleek Black & Yellow Hero Banner */}
-      <section className="relative overflow-hidden bg-[#09090B] px-4 py-8 text-center text-white sm:py-12">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,204,21,0.16),transparent_65%)]" />
-        <div className="relative mx-auto max-w-4xl">
-          <span className="inline-block rounded-full border border-[#FACC15]/40 bg-[#FACC15]/10 px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#FACC15]">
-            Freshly Baked &amp; Hot
-          </span>
-          <h1 className="mt-2.5 text-3xl font-black uppercase tracking-tight text-white sm:text-5xl">
-            {shop.name}
-          </h1>
-          <p className="mt-1.5 text-sm font-bold tracking-wide text-[#FACC15] sm:text-base">
-            Good Food .. Good Mood
-          </p>
-          {(shop.address || shop.phone) && (
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-zinc-300">
+      {/* 2. Premium Black & Yellow Pizzaa Hotline Hero Banner */}
+      <section className="relative overflow-hidden border-b border-zinc-800 bg-[#09090B] text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(250,204,21,0.18),transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(250,204,21,0.10),transparent_50%)]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 py-7 sm:py-10 md:grid-cols-12">
+          <div className="text-center md:col-span-8 md:text-left">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 md:justify-start">
+              <span className="rounded-full bg-[#FACC15] px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#09090B]">
+                Dine-In · Takeaway · Delivery
+              </span>
+              <span className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-300">
+                11:00 AM – 11:00 PM
+              </span>
+            </div>
+
+            <h1 className="mt-3 text-3xl font-black uppercase tracking-tight text-white sm:text-5xl">
+              {shop.name}
+            </h1>
+            <p className="mt-1.5 text-sm font-bold tracking-wide text-[#FACC15] sm:text-lg">
+              Good Food .. Good Mood
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-xs md:justify-start">
               {shop.address && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1">
-                  <MapPin className="h-3 w-3 text-[#FACC15]" /> {shop.address}
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900/90 px-3 py-1.5 font-semibold text-zinc-200">
+                  <MapPin className="h-3.5 w-3.5 text-[#FACC15]" /> {shop.address}
                 </span>
               )}
               {shop.phone && (
                 <a
                   href={`tel:${shop.phone}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#FACC15] px-3 py-1 font-black text-[#09090B] transition hover:bg-[#EAB308]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-3.5 py-1.5 font-black text-[#09090B] shadow-sm transition hover:bg-[#EAB308]"
                 >
-                  <Phone className="h-3 w-3" /> {shop.phone}
+                  <Phone className="h-3.5 w-3.5" /> {shop.phone}
                 </a>
               )}
             </div>
-          )}
+          </div>
+
+          <div className="hidden md:col-span-4 md:flex md:justify-end">
+            <div className="relative w-56 overflow-hidden rounded-3xl border-2 border-[#FACC15]/70 bg-zinc-900 p-2 shadow-2xl">
+              <img
+                src="/menu-presets/tikka-pizza.webp"
+                alt="Pizzaa Hotline Fresh Pizza"
+                className="aspect-square w-full rounded-2xl object-cover"
+              />
+              <div className="mt-2 flex items-center justify-between px-1.5 pb-1">
+                <span className="text-[11px] font-black uppercase tracking-wider text-white">
+                  Hot &amp; Fresh
+                </span>
+                <span className="rounded-md bg-[#FACC15] px-2 py-0.5 text-[10px] font-black text-[#09090B]">
+                  Order Now
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. Modern White & Black Pill Category Bar */}
-      <div className="sticky top-[54px] z-20 border-b border-zinc-200 bg-white/95 backdrop-blur-xs sm:top-[62px]">
+      {/* 3. Modern White & Black Pill Category Bar with Counts */}
+      <div className="sticky top-[54px] z-20 border-b border-zinc-200 bg-white/95 shadow-xs backdrop-blur-xs sm:top-[62px]">
         <div className="no-scrollbar mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-3">
           <button
             type="button"
             onClick={() => setActiveCat("all")}
             className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-black uppercase tracking-wider transition ${
               activeCat === "all"
-                ? "bg-[#09090B] text-[#FACC15] shadow-xs"
+                ? "bg-[#09090B] text-[#FACC15] shadow-sm"
                 : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#09090B] hover:text-[#09090B]"
             }`}
           >
             <LayoutGrid className={`h-4 w-4 ${activeCat === "all" ? "text-[#FACC15]" : "text-zinc-500"}`} />
             ALL MENU
+            <span
+              className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-black ${
+                activeCat === "all" ? "bg-[#FACC15] text-[#09090B]" : "bg-zinc-100 text-zinc-600"
+              }`}
+            >
+              {products.length}
+            </span>
           </button>
           {categories.map((c) => {
             const active = activeCat === c.id;
+            const count = products.filter((p) => p.category_id === c.id).length;
             return (
               <button
                 key={c.id}
@@ -565,20 +599,27 @@ export default function PublicMenuWebsitePage() {
                 onClick={() => setActiveCat(c.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-black uppercase tracking-wider transition ${
                   active
-                    ? "bg-[#09090B] text-[#FACC15] shadow-xs"
+                    ? "bg-[#09090B] text-[#FACC15] shadow-sm"
                     : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#09090B] hover:text-[#09090B]"
                 }`}
               >
                 <CategoryIcon name={c.name} active={active} />
                 {c.name}
+                <span
+                  className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-black ${
+                    active ? "bg-[#FACC15] text-[#09090B]" : "bg-zinc-100 text-zinc-600"
+                  }`}
+                >
+                  {count}
+                </span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 4. White, Black & Yellow Product Cards Grid */}
-      <main className="mx-auto max-w-6xl space-y-8 px-4 py-6 pb-8">
+      {/* 4. Perfect Menu Cards Grid */}
+      <main className="mx-auto max-w-6xl space-y-10 px-4 py-6 pb-10">
         {groupedSections.length === 0 ? (
           <div className="rounded-2xl border border-zinc-200 bg-white p-12 text-center">
             <p className="text-sm font-bold text-zinc-600">No menu items found.</p>
@@ -586,26 +627,31 @@ export default function PublicMenuWebsitePage() {
         ) : (
           groupedSections.map(({ cat, items }) => (
             <section key={cat.id}>
-              <div className="mb-3.5 flex items-center gap-2.5">
-                <span className="h-5 w-1.5 rounded-full bg-[#FACC15]" />
-                <h2 className="text-base font-black uppercase tracking-wider text-[#09090B] sm:text-lg">
-                  {cat.name}
-                </h2>
+              <div className="mb-4 flex items-center justify-between border-b border-zinc-200 pb-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-6 w-1.5 rounded-full bg-[#FACC15]" />
+                  <h2 className="text-base font-black uppercase tracking-wider text-[#09090B] sm:text-lg">
+                    {cat.name}
+                  </h2>
+                </div>
+                <span className="rounded-full bg-[#09090B] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#FACC15]">
+                  {items.length} {items.length === 1 ? "Item" : "Items"}
+                </span>
               </div>
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {items.map((p) => {
-                  const minPrice =
-                    Array.isArray(p.variants) && p.variants.length > 0
-                      ? Math.min(...p.variants.map((v) => Number(v.price || 0)))
-                      : Number(p.price || 0);
+                  const hasVariants = Array.isArray(p.variants) && p.variants.length > 0;
+                  const minPrice = hasVariants
+                    ? Math.min(...p.variants.map((v) => Number(v.price || 0)))
+                    : Number(p.price || 0);
                   return (
                     <button
                       key={p.id}
                       type="button"
                       onClick={() => openProductModal(p)}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#09090B] hover:shadow-md"
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white text-left shadow-xs transition duration-200 hover:-translate-y-1 hover:border-[#09090B] hover:shadow-lg"
                     >
-                      <div className="aspect-square w-full overflow-hidden bg-zinc-100">
+                      <div className="relative aspect-square w-full overflow-hidden bg-zinc-100">
                         {p.image_url ? (
                           <img
                             src={p.image_url}
@@ -619,25 +665,36 @@ export default function PublicMenuWebsitePage() {
                             <Pizza className="h-12 w-12 opacity-90" />
                           </div>
                         )}
+                        {hasVariants && (
+                          <span className="absolute left-2.5 top-2.5 rounded-full bg-[#09090B]/90 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#FACC15] backdrop-blur-xs">
+                            {p.variants.length} Sizes
+                          </span>
+                        )}
                       </div>
-                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-3.5">
+                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
                         <div>
                           <h3 className="line-clamp-2 text-xs font-black uppercase tracking-tight text-[#09090B] sm:text-sm">
                             {p.name}
                           </h3>
-                          <p className="mt-1 hidden line-clamp-2 text-xs text-zinc-500 sm:block">
+                          <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-zinc-500 sm:text-xs">
                             {p.description || "Freshly prepared to order."}
                           </p>
                         </div>
-                        <div className="mt-2.5 flex items-center justify-between gap-1">
-                          <span className="rounded-lg bg-[#FACC15] px-2 py-0.5 text-xs font-black text-[#09090B] sm:text-sm">
-                            {currency} {minPrice.toLocaleString()}
-                          </span>
-                          {Array.isArray(p.variants) && p.variants.length > 0 && (
-                            <span className="rounded-md bg-[#09090B] px-1.5 py-0.5 text-[10px] font-bold text-[#FACC15]">
-                              {p.variants.length} Sizes
+                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-zinc-100 pt-2.5">
+                          <div className="flex flex-col leading-none">
+                            {hasVariants && (
+                              <span className="mb-0.5 text-[9px] font-bold uppercase text-zinc-400">
+                                From
+                              </span>
+                            )}
+                            <span className="text-sm font-black text-[#09090B]">
+                              {currency} {minPrice.toLocaleString()}
                             </span>
-                          )}
+                          </div>
+                          <span className="inline-flex items-center gap-1 rounded-xl bg-[#FACC15] px-2.5 py-1.5 text-[11px] font-black uppercase text-[#09090B] transition group-hover:bg-[#09090B] group-hover:text-[#FACC15]">
+                            <Plus className="h-3.5 w-3.5" />
+                            {hasVariants ? "Select" : "Add"}
+                          </span>
                         </div>
                       </div>
                     </button>
