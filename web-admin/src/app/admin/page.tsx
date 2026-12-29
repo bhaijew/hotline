@@ -59,13 +59,15 @@ export default function AdminDashboardPage() {
   const [cashSessions, setCashSessions] = useState<CashSession[]>([]);
   const [cashTransactions, setCashTransactions] = useState<CashTransaction[]>([]);
   const [loadingData, setLoadingData] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [seeding, setSeeding] = useState(false);
 
   const loadShopAndData = useCallback(async (uid: string) => {
     setLoadingData(true);
+    setLoadError(null);
     const supabase = getSupabase();
 
-    let { data: shopRow } = await supabase
+    let { data: shopRow, error: shopErr } = await supabase
       .from("shops")
       .select("*")
       .eq("owner_id", uid)
@@ -73,26 +75,38 @@ export default function AdminDashboardPage() {
       .limit(1)
       .maybeSingle();
 
+    if (shopErr) {
+      setLoadError(shopErr.message);
+      setLoadingData(false);
+      return;
+    }
+
     if (!shopRow) {
-      const { data: created } = await supabase
+      const { data: created, error: createErr } = await supabase
         .from("shops")
         .insert({
           owner_id: uid,
-          name: "MY PIZZA SHOP",
+          name: "Pizzaa Hotline",
           phone: "0300-0000000",
           address: "Main Market, Pakistan",
           currency: "Rs.",
-          footer_text: "Fresh & Hot! Thank you for ordering.",
+          footer_text: "Good Food .. Good Mood",
           paper_width: 58,
           pos_pin: "1234",
           pin_lock_enabled: true,
         })
         .select("*")
         .single();
+      if (createErr) {
+        setLoadError(createErr.message);
+        setLoadingData(false);
+        return;
+      }
       shopRow = created;
     }
 
     if (!shopRow) {
+      setLoadError("Could not load or create shop for this user.");
       setLoadingData(false);
       return;
     }
@@ -511,7 +525,7 @@ export default function AdminDashboardPage() {
                   {tab === "add_product" && editingProduct ? "Edit Product" : activeNav.label}
                 </h1>
                 <p className="truncate text-[11px] font-medium text-slate-500">
-                  {shop?.name || "Pizza Shop"} · Orange POS OS
+                  {shop?.name || "Pizzaa Hotline"} · Good Food .. Good Mood
                 </p>
               </div>
             </div>
@@ -576,7 +590,12 @@ export default function AdminDashboardPage() {
             </div>
           )}
 
-          {loadingData && !shop ? (
+          {loadError ? (
+            <div className="rounded-[5px] border border-red-200 bg-red-50 p-6 text-sm text-red-700">
+              <p className="font-bold">Failed to load admin shop</p>
+              <p className="mt-1">{loadError}</p>
+            </div>
+          ) : loadingData && !shop ? (
             <div className="rounded-[5px] border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
               Loading your Pizza Admin...
             </div>

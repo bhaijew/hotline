@@ -164,7 +164,7 @@ class PrinterService extends ChangeNotifier {
 
     bytes.addAll(gen.reset());
     bytes.addAll(gen.text(
-      _cleanAscii(shop?.name ?? 'PIZZA POS'),
+      _cleanAscii(shop?.name ?? 'Pizzaa Hotline'),
       styles: const PosStyles(
         align: PosAlign.center,
         bold: true,

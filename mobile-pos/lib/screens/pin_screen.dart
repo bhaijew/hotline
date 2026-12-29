@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/pos_store.dart';
+import '../theme/app_theme.dart';
 
 /// 100% PIN-Only POS Login Screen (Zero Email or Password required!).
 class PinLockScreen extends StatefulWidget {
@@ -98,7 +99,7 @@ class _PinLockScreenState extends State<PinLockScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final shopName = widget.store.shop?.name ?? 'PIZZA POS';
+    final shopName = widget.store.shop?.name ?? 'Pizzaa Hotline';
     final dotCount = (_entered.length > 4 ? _entered.length : (widget.store.shop?.posPin.length ?? 4)).clamp(4, 6);
 
     return Scaffold(
@@ -110,13 +111,17 @@ class _PinLockScreenState extends State<PinLockScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.asset(
-                    'assets/app_icon.png',
-                    width: 84,
-                    height: 84,
-                    fit: BoxFit.cover,
+                Container(
+                  width: 84,
+                  height: 84,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Icon(
+                    Icons.local_pizza_rounded,
+                    color: Colors.white,
+                    size: 46,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -124,9 +129,14 @@ class _PinLockScreenState extends State<PinLockScreen> {
                   shopName,
                   style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, letterSpacing: -0.4),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 const Text(
-                  'Enter Cashier POS PIN',
+                  'Good Food .. Good Mood',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFFDC2626), letterSpacing: 0.2),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Enter Owner or Staff POS PIN',
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF64748B)),
                 ),
                 const SizedBox(height: 24),

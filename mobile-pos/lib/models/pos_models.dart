@@ -35,7 +35,7 @@ class ShopModel {
 
   factory ShopModel.fromJson(Map<String, dynamic> j) => ShopModel(
         id: j['id'].toString(),
-        name: (j['name'] ?? 'PIZZA POS').toString(),
+        name: (j['name'] ?? 'Pizzaa Hotline').toString(),
         phone: (j['phone'] ?? '').toString(),
         address: (j['address'] ?? '').toString(),
         currency: (j['currency'] ?? 'Rs.').toString(),
@@ -609,6 +609,7 @@ class EmployeeModel {
   final String name;
   final String role;
   final double monthlySalary;
+  final String pin;
   final bool isActive;
 
   const EmployeeModel({
@@ -617,6 +618,7 @@ class EmployeeModel {
     required this.name,
     required this.role,
     required this.monthlySalary,
+    this.pin = '',
     required this.isActive,
   });
 
@@ -626,6 +628,7 @@ class EmployeeModel {
         name: (j['name'] ?? '').toString(),
         role: (j['role'] ?? 'Staff').toString(),
         monthlySalary: double.tryParse('${j['monthly_salary'] ?? 0}') ?? 0,
+        pin: (j['pin'] ?? '').toString(),
         isActive: j['is_active'] != false,
       );
 
@@ -635,6 +638,7 @@ class EmployeeModel {
         'name': name,
         'role': role,
         'monthly_salary': monthlySalary,
+        'pin': pin,
         'is_active': isActive,
       };
 }

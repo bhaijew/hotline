@@ -11,4 +11,4 @@ A complete live Pizza Shop POS suite backed by a single **Supabase** database:
 3. Add your `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `web-admin/.env.local` (and Vercel Project Environment Variables).
 4. Enter the same Supabase URL & Anon Key in `mobile-pos` (either in `lib/config.dart` or directly from the Login screen Settings), connect your Bluetooth thermal printer, and start punching live orders!
 
-# mrchip
+# Pizzaa Hotline — Good Food .. Good Mood

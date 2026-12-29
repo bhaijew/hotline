@@ -38,17 +38,18 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
     final salCtrl = TextEditingController(
       text: existing != null ? '${existing.monthlySalary.round()}' : '',
     );
+    final pinCtrl = TextEditingController(text: existing?.pin ?? '');
     bool saving = false;
 
     await showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModal) => AlertDialog(
-          title: Text(existing == null ? 'Add Employee' : 'Edit Employee'),
+          title: Text(existing == null ? 'Add Staff' : 'Edit Staff'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Employee Name')),
+              TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Staff Name')),
               const SizedBox(height: 10),
               TextField(controller: roleCtrl, decoration: const InputDecoration(labelText: 'Role (Cashier, Chef...)')),
               const SizedBox(height: 10),
@@ -56,6 +57,17 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                 controller: salCtrl,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(labelText: 'Monthly Salary (${widget.store.currency})'),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: pinCtrl,
+                keyboardType: TextInputType.number,
+                maxLength: 6,
+                decoration: const InputDecoration(
+                  labelText: 'Login PIN (4-6 Digits, Optional)',
+                  hintText: 'e.g. 2222',
+                  counterText: '',
+                ),
               ),
             ],
           ),
@@ -73,6 +85,7 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                         name: nameCtrl.text.trim(),
                         role: roleCtrl.text.trim(),
                         monthlySalary: double.tryParse(salCtrl.text.trim()) ?? 0,
+                        pin: pinCtrl.text.trim(),
                       );
                       if (!ctx.mounted) return;
                       Navigator.pop(ctx);
@@ -114,11 +127,19 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
         children: [
-          const Text('Settings', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 10),
+          const Text('Settings', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 2),
+          Text(
+            '${s.shop?.name ?? 'Pizzaa Hotline'} · Good Food .. Good Mood',
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 16),
+
+          _sectionLabel('STORE & HARDWARE'),
           _navCard(
             icon: Icons.print_outlined,
             title: 'Printer Settings',
+            subtitle: 'Bluetooth 58mm / 80mm thermal printer',
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute<void>(
@@ -132,14 +153,19 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
           _navCard(
             icon: Icons.storefront_outlined,
             title: 'Shop Profile, Tax & PIN',
+            subtitle: 'Name, phone, address, paper width & POS PIN',
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute<void>(builder: (_) => ShopSettingsScreen(store: s)),
             ),
           ),
+          const SizedBox(height: 12),
+
+          _sectionLabel('MENU MANAGEMENT'),
           _navCard(
             icon: Icons.fastfood_outlined,
             title: 'Menu Products (${s.allProducts.length})',
+            subtitle: 'Add, edit or toggle active menu items',
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute<void>(builder: (_) => ProductsScreen(store: s)),
@@ -148,6 +174,7 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
           _navCard(
             icon: Icons.local_fire_department_outlined,
             title: 'Deals & Combos',
+            subtitle: 'Manage special combo deals & pricing',
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute<void>(builder: (_) => DealsScreen(store: s)),
@@ -156,14 +183,19 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
           _navCard(
             icon: Icons.category_outlined,
             title: 'Categories (${s.allCategories.length})',
+            subtitle: 'Organize menu sections & sort order',
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute<void>(builder: (_) => CategoriesScreen(store: s)),
             ),
           ),
+          const SizedBox(height: 12),
+
+          _sectionLabel('INTEGRATIONS & TEAM'),
           _navCard(
             icon: Icons.chat_rounded,
             title: 'Solewhat AI · WhatsApp & Review Link',
+            subtitle: 'Automated order updates & review links',
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute<void>(builder: (_) => SolewhatScreen(store: s)),
@@ -172,6 +204,7 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
           _navCard(
             icon: Icons.fact_check_outlined,
             title: 'Attendance Today',
+            subtitle: 'Mark daily staff check-in & status',
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute<void>(builder: (_) => AttendanceScreen(store: s)),
@@ -180,12 +213,13 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
           _navCard(
             icon: Icons.account_balance_wallet_outlined,
             title: 'Staff & Salary Page',
+            subtitle: 'Manage staff roles, PINs & monthly payouts',
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute<void>(builder: (_) => SalaryScreen(store: s)),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 18),
 
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -234,7 +268,7 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                   ),
                   title: Text(emp.name, style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text(
-                    '${emp.role} · Salary ${_fmt(emp.monthlySalary)}',
+                    '${emp.role} · Salary ${_fmt(emp.monthlySalary)}${emp.pin.isNotEmpty ? " · PIN ${emp.pin}" : " · No PIN"}',
                     style: const TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
                   ),
                   trailing: isPaid
@@ -270,25 +304,49 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
     );
   }
 
+  Widget _sectionLabel(String text) => Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 8),
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.8,
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+      );
+
   Widget _navCard({
     required IconData icon,
     required String title,
+    required String subtitle,
     required VoidCallback onTap,
   }) =>
       Container(
         margin: const EdgeInsets.only(bottom: 8),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surfaceLowest,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: AppColors.outlineVariant),
         ),
         child: ListTile(
           onTap: onTap,
-          leading: CircleAvatar(
-            backgroundColor: AppColors.primary,
-            child: Icon(icon, color: Colors.white, size: 20),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          leading: Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: AppColors.surfaceLow,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: AppColors.primary, size: 22),
           ),
-          title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+          title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+          subtitle: Text(
+            subtitle,
+            style: const TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
+          ),
           trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.onSurfaceVariant),
         ),
       );

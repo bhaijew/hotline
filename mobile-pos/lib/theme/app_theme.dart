@@ -120,13 +120,17 @@ class ShopAppHeader extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(16, MediaQuery.of(context).padding.top + 12, 16, 16),
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
-              'assets/app_icon.png',
-              width: 42,
-              height: 42,
-              fit: BoxFit.cover,
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(
+              Icons.local_pizza_rounded,
+              color: Colors.white,
+              size: 24,
             ),
           ),
           const SizedBox(width: 12),

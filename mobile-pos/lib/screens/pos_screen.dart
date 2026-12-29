@@ -48,6 +48,7 @@ class _PosScreenState extends State<PosScreen> {
 
   void _showVariantPicker(ProductModel p) {
     final noteCtrl = TextEditingController();
+    int qty = 1;
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -55,68 +56,102 @@ class _PosScreenState extends State<PosScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.fromLTRB(20, 18, 20, MediaQuery.of(ctx).viewInsets.bottom + 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: 12),
-                decoration: BoxDecoration(color: const Color(0xFFCBD5E1), borderRadius: BorderRadius.circular(2)),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setModal) => Padding(
+          padding: EdgeInsets.fromLTRB(20, 18, 20, MediaQuery.of(ctx).viewInsets.bottom + 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 12),
+                  decoration: BoxDecoration(color: const Color(0xFFCBD5E1), borderRadius: BorderRadius.circular(2)),
+                ),
               ),
-            ),
-            Text(p.name, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
-            if (p.description.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(p.description, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B))),
-              ),
-            const SizedBox(height: 14),
-            TextField(
-              controller: noteCtrl,
-              decoration: InputDecoration(
-                labelText: 'Kitchen Note (Optional: Extra Cheese / No Onion)',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                isDense: true,
-              ),
-            ),
-            const SizedBox(height: 14),
-            const Text('Tap Size to Add to Cart', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-            const SizedBox(height: 8),
-            ...p.variants.map(
-              (v) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  ),
-                  onPressed: () {
-                    widget.store.addToCart(
-                      p,
-                      variantName: v.name,
-                      price: v.price,
-                      costPrice: v.costPrice > 0 ? v.costPrice : p.costPrice,
-                      note: noteCtrl.text,
-                    );
-                    _triggerPulse(p.id);
-                    Navigator.pop(ctx);
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Text(p.name, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+              if (p.description.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(p.description, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+                ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text('Quantity / Pieces', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                  Row(
                     children: [
-                      Text(v.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
-                      Text(_fmt(v.price), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFFDC2626))),
+                      IconButton.outlined(
+                        onPressed: qty > 1 ? () => setModal(() => qty--) : null,
+                        icon: const Icon(Icons.remove, size: 18),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Text('$qty', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+                      ),
+                      IconButton.filled(
+                        style: IconButton.styleFrom(backgroundColor: const Color(0xFFDC2626)),
+                        onPressed: () => setModal(() => qty++),
+                        icon: const Icon(Icons.add, size: 18),
+                      ),
                     ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: noteCtrl,
+                decoration: InputDecoration(
+                  labelText: 'Kitchen Note (Optional: Extra Cheese / No Onion)',
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                  isDense: true,
+                ),
+              ),
+              const SizedBox(height: 14),
+              const Text('Tap Size / Piece to Add to Cart', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+              const SizedBox(height: 8),
+              ...p.variants.map(
+                (v) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    ),
+                    onPressed: () {
+                      for (var i = 0; i < qty; i++) {
+                        widget.store.addToCart(
+                          p,
+                          variantName: v.name,
+                          price: v.price,
+                          costPrice: v.costPrice > 0 ? v.costPrice : p.costPrice,
+                          note: noteCtrl.text,
+                        );
+                      }
+                      _triggerPulse(p.id);
+                      Navigator.pop(ctx);
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          qty > 1 ? '${qty}x ${v.name}' : v.name,
+                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+                        ),
+                        Text(
+                          _fmt(v.price * qty),
+                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFFDC2626)),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -131,6 +166,11 @@ class _PosScreenState extends State<PosScreen> {
 
     final discCtrl = TextEditingController(text: '0');
     final delivCtrl = TextEditingController(text: '0');
+    final initTaxPct = widget.store.shop?.taxPercent ?? 0;
+    final initSub = widget.store.cartSubtotal;
+    final initGrand = initSub + (initSub * (initTaxPct / 100.0));
+    final totalCtrl = TextEditingController(text: '${initGrand.round()}');
+    bool totalEditedManually = false;
     final tableCtrl = TextEditingController();
     final nameCtrl = TextEditingController();
     final phoneCtrl = TextEditingController();
@@ -150,7 +190,9 @@ class _PosScreenState extends State<PosScreen> {
           final taxPct = widget.store.shop?.taxPercent ?? 0;
           final double taxable = (sub - disc).clamp(0, double.infinity).toDouble();
           final double taxAmt = taxable * (taxPct / 100.0);
-          final double grand = (taxable + taxAmt + deliv).clamp(0, double.infinity).toDouble();
+          final double computedGrand = (taxable + taxAmt + deliv).clamp(0, double.infinity).toDouble();
+          final double? editedTotal = totalEditedManually ? double.tryParse(totalCtrl.text) : null;
+          final double grand = (editedTotal ?? computedGrand).clamp(0, double.infinity).toDouble();
 
           return DraggableScrollableSheet(
             expand: false,
@@ -294,7 +336,15 @@ class _PosScreenState extends State<PosScreen> {
                             child: TextField(
                               controller: discCtrl,
                               keyboardType: TextInputType.number,
-                              onChanged: (_) => setSheet(() {}),
+                              onChanged: (_) {
+                                totalEditedManually = false;
+                                final d = double.tryParse(discCtrl.text) ?? 0;
+                                final dlv = orderType == 'delivery' ? (double.tryParse(delivCtrl.text) ?? 0) : 0.0;
+                                final txb = (sub - d).clamp(0, double.infinity).toDouble();
+                                final g = txb + (txb * (taxPct / 100.0)) + dlv;
+                                totalCtrl.text = '${g.round()}';
+                                setSheet(() {});
+                              },
                               decoration: InputDecoration(
                                 labelText: 'Discount (${widget.store.currency})',
                                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
@@ -308,7 +358,15 @@ class _PosScreenState extends State<PosScreen> {
                               child: TextField(
                                 controller: delivCtrl,
                                 keyboardType: TextInputType.number,
-                                onChanged: (_) => setSheet(() {}),
+                                onChanged: (_) {
+                                  totalEditedManually = false;
+                                  final d = double.tryParse(discCtrl.text) ?? 0;
+                                  final dlv = double.tryParse(delivCtrl.text) ?? 0;
+                                  final txb = (sub - d).clamp(0, double.infinity).toDouble();
+                                  final g = txb + (txb * (taxPct / 100.0)) + dlv;
+                                  totalCtrl.text = '${g.round()}';
+                                  setSheet(() {});
+                                },
                                 decoration: InputDecoration(
                                   labelText: 'Delivery Fee',
                                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
@@ -354,10 +412,45 @@ class _PosScreenState extends State<PosScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('GRAND TOTAL', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-                            Text(
-                              _fmt(grand),
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF16A34A)),
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('GRAND TOTAL', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                                  Text('Tap amount to edit total bill', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              width: 130,
+                              child: TextField(
+                                controller: totalCtrl,
+                                keyboardType: TextInputType.number,
+                                textAlign: TextAlign.right,
+                                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF16A34A)),
+                                decoration: InputDecoration(
+                                  prefixText: '${widget.store.currency} ',
+                                  prefixStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF16A34A)),
+                                  isDense: true,
+                                  contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                                  filled: true,
+                                  fillColor: Colors.white,
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                                ),
+                                onChanged: (val) {
+                                  totalEditedManually = true;
+                                  final parsed = double.tryParse(val.trim());
+                                  if (parsed != null) {
+                                    final base = sub + (sub * (taxPct / 100.0)) + deliv;
+                                    if (parsed <= base) {
+                                      discCtrl.text = '${(base - parsed).round()}';
+                                    } else {
+                                      discCtrl.text = '0';
+                                    }
+                                  }
+                                  setSheet(() {});
+                                },
+                              ),
                             ),
                           ],
                         ),
@@ -386,6 +479,7 @@ class _PosScreenState extends State<PosScreen> {
                                     notes: noteCtrl.text,
                                     printBillNow: printBill,
                                     printKotNow: printKot,
+                                    customTotal: totalEditedManually ? grand : null,
                                   );
                                   if (!ctx.mounted) return;
                                   Navigator.pop(ctx);

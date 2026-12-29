@@ -11,7 +11,7 @@
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
 
     <application
-        android:label="Mr Chips"
+        android:label="Pizzaa Hotline"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

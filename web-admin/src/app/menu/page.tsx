@@ -355,11 +355,7 @@ export default function PublicMenuWebsitePage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white">
         <div className="text-center">
-          <img
-            src="/logo.png"
-            alt="Loading"
-            className="mx-auto mb-3 h-16 w-auto animate-pulse object-contain"
-          />
+          <Pizza className="mx-auto mb-3 h-12 w-12 animate-pulse text-[#DC2626]" />
           <p className="text-sm font-bold uppercase tracking-wide text-slate-600">
             Loading Menu...
           </p>
@@ -410,16 +406,19 @@ export default function PublicMenuWebsitePage() {
             </button>
           </div>
 
-          {/* Center Real Shop Logo */}
+          {/* Center Shop Brand */}
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-            <img
-              src="/logo.png"
-              alt={shop.name}
-              className="h-9 w-auto shrink-0 object-contain sm:h-10"
-            />
-            <span className="hidden max-w-[140px] truncate text-sm font-black uppercase tracking-tight text-zinc-900 sm:inline sm:max-w-none sm:text-base">
-              {shop.name}
-            </span>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DC2626] text-white sm:h-10 sm:w-10">
+              <Pizza className="h-5 w-5" />
+            </div>
+            <div className="flex flex-col leading-tight">
+              <span className="hidden max-w-[140px] truncate text-sm font-black uppercase tracking-tight text-zinc-900 sm:inline sm:max-w-none sm:text-base">
+                {shop.name}
+              </span>
+              <span className="hidden text-[10px] font-bold tracking-wide text-[#DC2626] sm:inline">
+                Good Food .. Good Mood
+              </span>
+            </div>
           </div>
 
           {/* Right Search + Cart Pill */}
@@ -505,39 +504,19 @@ export default function PublicMenuWebsitePage() {
         )}
       </header>
 
-      {/* 2. Full-Width Edge-to-Edge Hero Ad Banner (Zero Black Bars, Proper Aspect Ratio) */}
-      <section className="w-full overflow-hidden bg-[#991B1B]">
-        <button
-          type="button"
-          onClick={() => {
-            const fries = products.find(
-              (p) =>
-                p.name.toLowerCase().includes("fries") ||
-                p.name.toLowerCase().includes("chips")
-            );
-            if (fries) {
-              openProductModal(fries);
-            } else if (featuredProduct) {
-              openProductModal(featuredProduct);
-            }
-          }}
-          className="block w-full"
-        >
-          <img
-            src="/banners/chatpata-fries-desktop.jpg"
-            alt="Mr Chips Chatpata Flavour Fries — Start Price Rs. 200"
-            fetchPriority="high"
-            decoding="async"
-            className="hidden w-full h-auto sm:block"
-          />
-          <img
-            src="/banners/chatpata-fries-mobile.jpg"
-            alt="Mr Chips Chatpata Flavour Fries — Start Price Rs. 200"
-            fetchPriority="high"
-            decoding="async"
-            className="block w-full h-auto sm:hidden"
-          />
-        </button>
+      {/* 2. Pizzaa Hotline Hero Banner */}
+      <section className="w-full bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#EA580C] px-4 py-8 text-center text-white sm:py-12">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FEF08A]">
+            Freshly Baked &amp; Hot
+          </p>
+          <h1 className="mt-1 text-2xl font-black uppercase tracking-tight sm:text-4xl">
+            {shop.name}
+          </h1>
+          <p className="mt-1.5 text-sm font-bold text-white/90 sm:text-base">
+            Good Food .. Good Mood
+          </p>
+        </div>
       </section>
 
       {/* 3. Domino's-Style Horizontal Category Bar */}
@@ -650,8 +629,8 @@ export default function PublicMenuWebsitePage() {
       </main>
 
       <footer className="border-t border-slate-200/80 bg-white/70 py-5 pb-24 text-center">
-        <p className="text-xs font-semibold tracking-wide text-slate-500">
-          Powered by <span className="font-black text-slate-800">Solewhat</span>
+        <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+          Pizzaa Hotline — Good Food .. Good Mood
         </p>
       </footer>
 
@@ -741,7 +720,7 @@ export default function PublicMenuWebsitePage() {
                 </div>
               </div>
 
-              {/* Mr Chips Dark + Yellow Bottom Action Bar */}
+              {/* Pizzaa Hotline Dark + Yellow Bottom Action Bar */}
               <div className="mt-6 flex items-center justify-between rounded-xl bg-[#18181B] px-4 py-3 text-white shadow-md">
                 <button
                   type="button"

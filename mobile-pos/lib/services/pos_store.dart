@@ -28,6 +28,9 @@ class PosStore extends ChangeNotifier {
   SupabaseClient? _client;
   String? activePin;
   bool pinUnlocked = false;
+  String activeStaffName = 'Owner';
+  String activeStaffRole = 'Owner';
+  bool isOwnerSession = true;
 
   ShopModel? shop;
   List<CategoryModel> allCategories = [];
@@ -168,6 +171,38 @@ class PosStore extends ChangeNotifier {
     notifyListeners();
 
     try {
+      // 1. Try unified Owner + Staff PIN login RPC (migration 015)
+      try {
+        final anon = SupabaseClient(AppConfig.defaultSupabaseUrl, AppConfig.defaultSupabaseAnonKey);
+        final rpcRes = await anon.rpc('login_pos_by_pin', params: {'p_pin': clean});
+        await anon.dispose();
+
+        if (rpcRes == null) {
+          loading = false;
+          notifyListeners();
+          return 'Incorrect PIN. Check Owner or Staff PIN.';
+        }
+
+        final data = Map<String, dynamic>.from(rpcRes as Map);
+        final shopPin = (data['shop_pin'] ?? clean).toString();
+        final shopMap = Map<String, dynamic>.from(data['shop'] as Map);
+        final candidate = _buildPinClient(shopPin);
+
+        await _detachRealtime();
+        await _client?.dispose();
+        _client = candidate;
+        activePin = shopPin;
+        shop = ShopModel.fromJson(shopMap);
+        isOwnerSession = data['is_owner'] == true;
+        activeStaffName = (data['staff_name'] ?? 'Owner').toString();
+        activeStaffRole = (data['staff_role'] ?? 'Owner').toString();
+        pinUnlocked = true;
+        await refreshAll();
+        return null;
+      } catch (_) {
+        // Fallback if 015_staff_pin_and_single_piece.sql is not yet applied
+      }
+
       final candidate = _buildPinClient(clean);
       final rows = await candidate
           .from('shops')
@@ -186,15 +221,33 @@ class PosStore extends ChangeNotifier {
       await _client?.dispose();
       _client = candidate;
       activePin = clean;
+      isOwnerSession = true;
+      activeStaffName = 'Owner';
+      activeStaffRole = 'Owner';
       shop = ShopModel.fromJson(Map<String, dynamic>.from(rows.first as Map));
       pinUnlocked = true;
       await refreshAll();
       return null;
     } catch (e) {
-      // Offline fallback: if cached shop has matching PIN, let cashier open cached menu!
+      // Offline fallback: check cached Owner PIN or cached Staff PIN
       if (shop != null && shop!.posPin == clean) {
         _client = _buildPinClient(clean);
         activePin = clean;
+        isOwnerSession = true;
+        activeStaffName = 'Owner';
+        activeStaffRole = 'Owner';
+        pinUnlocked = true;
+        loading = false;
+        notifyListeners();
+        return null;
+      }
+      final matchedEmp = employees.where((emp) => emp.isActive && emp.pin.trim() == clean).toList();
+      if (shop != null && matchedEmp.isNotEmpty) {
+        _client = _buildPinClient(shop!.posPin);
+        activePin = shop!.posPin;
+        isOwnerSession = false;
+        activeStaffName = matchedEmp.first.name;
+        activeStaffRole = matchedEmp.first.role;
         pinUnlocked = true;
         loading = false;
         notifyListeners();
@@ -711,6 +764,7 @@ class PosStore extends ChangeNotifier {
     required String notes,
     required bool printBillNow,
     required bool printKotNow,
+    double? customTotal,
   }) async {
     if (_client == null || shop == null || cart.isEmpty) {
       return (order: null, printedBill: false, printedKot: false, error: 'Cart is empty');
@@ -722,7 +776,7 @@ class PosStore extends ChangeNotifier {
 
       // Prefer server-verified RPC (place_pos_order) so prices/tax/cost come strictly from DB
       try {
-        final rpcRes = await sb.rpc('place_pos_order', params: {
+        final rpcParams = <String, dynamic>{
           'p_shop_id': shop!.id,
           'p_pin': activePin ?? '',
           'p_order_type': orderType,
@@ -742,16 +796,25 @@ class PosStore extends ChangeNotifier {
                     'item_note': c.note,
                   })
               .toList(),
-        });
+        };
+        if (customTotal != null) {
+          rpcParams['p_custom_total'] = customTotal;
+        }
+        final rpcRes = await sb.rpc('place_pos_order', params: rpcParams);
         order = OrderModel.fromJson(Map<String, dynamic>.from(rpcRes as Map));
       } catch (_) {
-        // Fallback if 012_server_verified_pos_order.sql is not yet applied
+        // Fallback if 012/015 SQL is not yet applied
         final sub = cartSubtotal;
         final totalCost = cartTotalCost;
         final taxable = (sub - discount).clamp(0, double.infinity).toDouble();
         final taxAmt = taxable * (shop!.taxPercent / 100.0);
-        final grandTotal = (taxable + taxAmt + deliveryFee).clamp(0, double.infinity).toDouble();
-        final orderProfit = grandTotal - totalCost;
+        final delivApplied = orderType == 'delivery' ? deliveryFee : 0.0;
+        final computedTotal = (taxable + taxAmt + delivApplied).clamp(0, double.infinity).toDouble();
+        final grandTotal = customTotal != null ? customTotal.clamp(0, double.infinity).toDouble() : computedTotal;
+        final effectiveDisc = (customTotal != null && discount == 0 && grandTotal < (sub + taxAmt + delivApplied))
+            ? (sub + taxAmt + delivApplied) - grandTotal
+            : discount;
+        final orderProfit = (grandTotal - totalCost).clamp(0, double.infinity).toDouble();
 
         final insertedOrder = await sb
             .from('orders')
@@ -766,8 +829,8 @@ class PosStore extends ChangeNotifier {
               'table_number': tableNumber.trim(),
               'notes': notes.trim(),
               'subtotal': sub,
-              'discount': discount,
-              'delivery_fee': deliveryFee,
+              'discount': effectiveDisc,
+              'delivery_fee': delivApplied,
               'tax_amount': taxAmt,
               'total': grandTotal,
               'total_cost': totalCost,
@@ -1387,14 +1450,23 @@ class PosStore extends ChangeNotifier {
     required String name,
     required String role,
     required double monthlySalary,
+    String pin = '',
   }) async {
     if (_client == null || shop == null) return 'Not connected';
+    final cleanPin = pin.replaceAll(RegExp(r'\D'), '');
+    if (cleanPin.isNotEmpty && (cleanPin.length < 4 || cleanPin.length > 6)) {
+      return 'Staff PIN must be 4 to 6 digits (or leave blank).';
+    }
+    if (cleanPin.isNotEmpty && cleanPin == shop!.posPin) {
+      return 'Staff PIN cannot be the same as Owner PIN (${shop!.posPin}).';
+    }
     try {
       final payload = {
         'shop_id': shop!.id,
         'name': name.trim(),
         'role': role.trim().isEmpty ? 'Staff' : role.trim(),
         'monthly_salary': monthlySalary,
+        'pin': cleanPin,
         'is_active': true,
       };
       if (id != null && id.isNotEmpty) {

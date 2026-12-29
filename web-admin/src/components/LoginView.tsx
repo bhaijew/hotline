@@ -45,8 +45,8 @@ export function LoginView({ onSuccess }: { onSuccess: () => void }) {
             <Pizza className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-xl font-black tracking-tight text-slate-900">Pizza POS Admin</h1>
-            <p className="text-xs font-medium text-slate-500">Menu, Cost/Profit Closing &amp; Thermal POS</p>
+            <h1 className="text-xl font-black tracking-tight text-slate-900">Pizzaa Hotline Admin</h1>
+            <p className="text-xs font-medium text-slate-500">Good Food .. Good Mood · Menu, Cost/Profit Closing &amp; Thermal POS</p>
           </div>
         </div>
 

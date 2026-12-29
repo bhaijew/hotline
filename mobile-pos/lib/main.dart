@@ -273,7 +273,7 @@ class _PizzaPosAppState extends State<PizzaPosApp> {
     }
 
     return MaterialApp(
-      title: 'Mr Chips',
+      title: 'Pizzaa Hotline',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       home: home,

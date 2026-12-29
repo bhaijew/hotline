@@ -33,17 +33,18 @@ class _SalaryScreenState extends State<SalaryScreen> {
     final salCtrl = TextEditingController(
       text: existing != null ? '${existing.monthlySalary.round()}' : '',
     );
+    final pinCtrl = TextEditingController(text: existing?.pin ?? '');
     bool saving = false;
 
     await showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModal) => AlertDialog(
-          title: Text(existing == null ? 'Add Employee' : 'Edit Employee'),
+          title: Text(existing == null ? 'Add Staff' : 'Edit Staff'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Employee Name')),
+              TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Staff Name')),
               const SizedBox(height: 10),
               TextField(controller: roleCtrl, decoration: const InputDecoration(labelText: 'Role (Cashier, Chef...)')),
               const SizedBox(height: 10),
@@ -51,6 +52,17 @@ class _SalaryScreenState extends State<SalaryScreen> {
                 controller: salCtrl,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(labelText: 'Monthly Salary (${widget.store.currency})'),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: pinCtrl,
+                keyboardType: TextInputType.number,
+                maxLength: 6,
+                decoration: const InputDecoration(
+                  labelText: 'Login PIN (4-6 Digits, Optional)',
+                  hintText: 'e.g. 2222',
+                  counterText: '',
+                ),
               ),
             ],
           ),
@@ -76,6 +88,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                         name: nameCtrl.text.trim(),
                         role: roleCtrl.text.trim(),
                         monthlySalary: double.tryParse(salCtrl.text.trim()) ?? 0,
+                        pin: pinCtrl.text.trim(),
                       );
                       if (!ctx.mounted) return;
                       Navigator.pop(ctx);

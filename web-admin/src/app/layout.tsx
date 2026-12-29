@@ -10,12 +10,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Mr Chips — Live Menu & POS",
-  description: "Mr Chips live online menu, ordering, cost & profit closing, and Bluetooth POS.",
-  icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
-  },
+  title: "Pizzaa Hotline — Good Food .. Good Mood",
+  description: "Pizzaa Hotline — Good Food .. Good Mood. Live online menu, ordering, cost & profit closing, and Bluetooth POS.",
 };
 
 export const viewport: Viewport = {

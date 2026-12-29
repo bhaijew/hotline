@@ -1,11 +1,11 @@
 {
-    "name": "pizza_pos_mobile",
-    "short_name": "pizza_pos_mobile",
+    "name": "Pizzaa Hotline",
+    "short_name": "Pizzaa Hotline",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Good Food .. Good Mood",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

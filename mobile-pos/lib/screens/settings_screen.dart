@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/pos_store.dart';
+import '../theme/app_theme.dart';
 
 class ShopSettingsScreen extends StatefulWidget {
   final PosStore store;
@@ -72,110 +73,173 @@ class _ShopSettingsScreenState extends State<ShopSettingsScreen> {
     );
   }
 
+  Widget _sectionTitle(String text) => Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 8),
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.8,
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+      );
+
+  Widget _card({required List<Widget> children}) => Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceLowest,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.outlineVariant),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: children,
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Shop & Receipt Settings')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
-          TextField(
-            controller: _nameCtrl,
-            decoration: const InputDecoration(labelText: 'Shop Name', border: OutlineInputBorder()),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _phoneCtrl,
-            keyboardType: TextInputType.phone,
-            decoration: const InputDecoration(labelText: 'Phone Number', border: OutlineInputBorder()),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _addrCtrl,
-            decoration: const InputDecoration(labelText: 'Address', border: OutlineInputBorder()),
-          ),
-          const SizedBox(height: 12),
-          Row(
+          _sectionTitle('STORE DETAILS'),
+          _card(
             children: [
-              Expanded(
-                child: TextField(
-                  controller: _currCtrl,
-                  decoration: const InputDecoration(labelText: 'Currency (e.g. Rs.)', border: OutlineInputBorder()),
-                ),
+              TextField(
+                controller: _nameCtrl,
+                decoration: const InputDecoration(labelText: 'Shop Name'),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: TextField(
-                  controller: _taxCtrl,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(labelText: 'Tax %', border: OutlineInputBorder()),
-                ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _phoneCtrl,
+                keyboardType: TextInputType.phone,
+                decoration: const InputDecoration(labelText: 'Phone Number'),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _addrCtrl,
+                decoration: const InputDecoration(labelText: 'Address'),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _footerCtrl,
-            maxLines: 2,
-            decoration: const InputDecoration(labelText: 'Receipt Footer Text', border: OutlineInputBorder()),
-          ),
           const SizedBox(height: 16),
-          const Text('Thermal Paper Width', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-          const SizedBox(height: 8),
-          Row(
-            children: [58, 80].map((mm) {
-              final active = _paperWidth == mm;
-              return Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(right: mm == 58 ? 8 : 0),
-                  child: ChoiceChip(
-                    label: Center(child: Text('${mm}mm Paper')),
-                    selected: active,
-                    onSelected: (_) => setState(() => _paperWidth = mm),
-                    selectedColor: const Color(0xFFDC2626),
-                    labelStyle: TextStyle(
-                      color: active ? Colors.white : const Color(0xFF0F172A),
-                      fontWeight: FontWeight.w800,
+
+          _sectionTitle('BILLING & RECEIPT'),
+          _card(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _currCtrl,
+                      decoration: const InputDecoration(labelText: 'Currency (e.g. Rs.)'),
                     ),
                   ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: TextField(
+                      controller: _taxCtrl,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      decoration: const InputDecoration(labelText: 'Tax %'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _footerCtrl,
+                maxLines: 2,
+                decoration: const InputDecoration(labelText: 'Receipt Footer Text'),
+              ),
+              const SizedBox(height: 14),
+              const Text(
+                'Thermal Paper Width',
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [58, 80].map((mm) {
+                  final active = _paperWidth == mm;
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(right: mm == 58 ? 8 : 0),
+                      child: ChoiceChip(
+                        label: Center(child: Text('${mm}mm Paper')),
+                        selected: active,
+                        onSelected: (_) => setState(() => _paperWidth = mm),
+                        selectedColor: AppColors.primary,
+                        backgroundColor: AppColors.surfaceLow,
+                        side: BorderSide(
+                          color: active ? AppColors.primary : AppColors.outlineVariant,
+                        ),
+                        labelStyle: TextStyle(
+                          color: active ? Colors.white : AppColors.onSurface,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          _sectionTitle('SECURITY & ORDERS'),
+          _card(
+            children: [
+              TextField(
+                controller: _pinCtrl,
+                keyboardType: TextInputType.number,
+                maxLength: 6,
+                decoration: const InputDecoration(
+                  labelText: 'Mobile POS PIN (4–6 digits)',
+                  counterText: '',
                 ),
-              );
-            }).toList(),
+              ),
+              const SizedBox(height: 8),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                activeThumbColor: AppColors.primary,
+                title: const Text('PIN Lock Enabled', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                value: _pinLock,
+                onChanged: (v) => setState(() => _pinLock = v),
+              ),
+              const Divider(height: 1, color: AppColors.outlineVariant),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                activeThumbColor: AppColors.primary,
+                title: const Text('Order Verification (Public Menu)', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                subtitle: const Text(
+                  'Require staff Verify & Confirm on incoming /menu orders',
+                  style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
+                ),
+                value: _orderVerify,
+                onChanged: (v) => setState(() => _orderVerify = v),
+              ),
+            ],
           ),
-          const SizedBox(height: 16),
-          TextField(
-            controller: _pinCtrl,
-            keyboardType: TextInputType.number,
-            maxLength: 6,
-            decoration: const InputDecoration(
-              labelText: 'Mobile POS PIN (4–6 digits)',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('PIN Lock Enabled', style: TextStyle(fontWeight: FontWeight.w700)),
-            value: _pinLock,
-            onChanged: (v) => setState(() => _pinLock = v),
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Order Verification (Public Menu)', style: TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: const Text('Require staff Verify & Confirm on incoming /menu orders'),
-            value: _orderVerify,
-            onChanged: (v) => setState(() => _orderVerify = v),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
+
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFFDC2626),
+                backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               onPressed: _saving ? null : _save,
               icon: const Icon(Icons.save_rounded),
-              label: Text(_saving ? 'Saving...' : 'Save Settings'),
+              label: Text(
+                _saving ? 'Saving...' : 'Save Settings',
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+              ),
             ),
           ),
         ],

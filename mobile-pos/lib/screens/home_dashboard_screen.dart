@@ -87,7 +87,26 @@ class HomeDashboardScreen extends StatelessWidget {
             const SizedBox(height: 16),
           ],
 
-          const Text('POS Dashboard', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('POS Dashboard', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                  Text(
+                    'Active: ${store.activeStaffName} (${store.activeStaffRole})',
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.onSurfaceVariant),
+                  ),
+                ],
+              ),
+              OutlinedButton.icon(
+                onPressed: store.lockWithPin,
+                icon: const Icon(Icons.lock_outline, size: 16),
+                label: const Text('Switch Staff', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+              ),
+            ],
+          ),
           const SizedBox(height: 10),
           Row(
             children: [
